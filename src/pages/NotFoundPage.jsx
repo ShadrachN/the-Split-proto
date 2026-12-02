@@ -5,9 +5,9 @@ export default function NotFoundPage() {
   usePageTitle('Page not found')
   return (
     <div className="card">
-      <h1>Page not found</h1>
-      <p>There is nothing at this address.</p>
-      <Link to="/" className="button">Back to events</Link>
+      <h1>We couldn’t find that page</h1>
+      <p>That link may be out of date. Your events are still right here.</p>
+      <Link to="/" className="button">Back to your events</Link>
     </div>
   )
 }

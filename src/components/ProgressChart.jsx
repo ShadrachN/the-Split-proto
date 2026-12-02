@@ -49,7 +49,7 @@ export default function ProgressChart({ event, results, prId }) {
           </g>
         ))}
       </svg>
-      <p>{event.type === 'time' ? 'Faster times are higher.' : 'Longer marks are higher.'}</p>
+      <p>{event.type === 'time' ? 'A higher point means a faster time.' : 'A higher point means a longer jump or throw.'}</p>
     </div>
   )
 }

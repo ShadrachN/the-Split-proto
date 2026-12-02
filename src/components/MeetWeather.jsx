@@ -26,7 +26,7 @@ export default function MeetWeather({ city, date, windLimited }) {
       .then((data) => { if (!cancelled) setWeather(data) })
       .catch((err) => {
         if (cancelled) return
-        setError(err.name === 'AbortError' ? 'The weather service took too long to answer.' : err.message)
+        setError(err.name === 'AbortError' ? 'The weather lookup is taking a while. Give it another try.' : err.message)
       })
       .finally(() => { if (!cancelled) setLoading(false) })
 
@@ -50,7 +50,7 @@ export default function MeetWeather({ city, date, windLimited }) {
 
       {!loading && error && (
         <>
-          <p className="error" role="alert">Error: {error}</p>
+          <p className="error" role="alert">{error}</p>
           <button className="button secondary" onClick={() => setAttempt(attempt + 1)}>
             Try again
           </button>
@@ -65,20 +65,20 @@ export default function MeetWeather({ city, date, windLimited }) {
             <div><dt>High</dt><dd>{weather.highF}°F</dd></div>
             {weather.lowF !== null && <div><dt>Low</dt><dd>{weather.lowF}°F</dd></div>}
             {weather.rainIn !== null && <div><dt>Rain</dt><dd>{weather.rainIn} in</dd></div>}
-            {weather.avgWindMs !== null && <div><dt>Avg wind</dt><dd>{weather.avgWindMs} m/s</dd></div>}
-            {weather.fastWindMs !== null && <div><dt>Top wind</dt><dd>{weather.fastWindMs} m/s</dd></div>}
+            {weather.avgWindMs !== null && <div><dt>Average wind</dt><dd>{weather.avgWindMs} m/s</dd></div>}
+            {weather.fastWindMs !== null && <div><dt>Strongest wind</dt><dd>{weather.fastWindMs} m/s</dd></div>}
           </dl>
           {windLimited && windForNote > 2 && (
             <p className="hint">
-              Windy day. In this event a tailwind over 2.0 m/s makes a mark wind-aided,
-              so check the official wind reading for your race.
+              It was breezy. A tailwind over 2.0 m/s can make a mark wind-aided in this event,
+              so check the official reading for your race.
             </p>
           )}
 
           {weather.source === 'noaa' ? (
             <p className="source">
               <span className="source-badge">Recorded</span>
-              Official readings from the {weather.stationName} weather station
+              Recorded at the {weather.stationName} weather station
               {weather.stationMiles !== null && `, ${weather.stationMiles} mi away`}.
               {weather.windStationName && (
                 ` Wind from the ${weather.windStationName} station` +
@@ -90,8 +90,7 @@ export default function MeetWeather({ city, date, windLimited }) {
           ) : (
             <p className="source">
               <span className="source-badge estimate">Estimate</span>
-              NOAA hasn't posted station readings for this day yet, so this is a weather model
-              estimate for the meet's location from{' '}
+              No station readings for this day yet, so this is a weather-model estimate for the meet location from{' '}
               <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo.com</a>.
             </p>
           )}

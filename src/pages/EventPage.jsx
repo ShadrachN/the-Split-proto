@@ -53,13 +53,13 @@ export default function EventPage({ results, deleteResult, restoreResult }) {
 
       <div className="title-row">
         <h1>{event.name}</h1>
-        <Link to={`/events/${event.id}/log`} className="button">Log a result</Link>
+        <Link to={`/events/${event.id}/log`} className="button">Add a result</Link>
       </div>
 
       {deleted && (
         <div className="notice" role="status">
           <p>
-            Deleted {formatMark(event, deleted.value)} from {deleted.meet}.
+            Removed {formatMark(event, deleted.value)} from {deleted.meet}.
           </p>
           <button type="button" className="button secondary small" ref={undoRef} onClick={handleUndo}>
             Undo
@@ -69,8 +69,8 @@ export default function EventPage({ results, deleteResult, restoreResult }) {
 
       {eventResults.length === 0 ? (
         <div className="card">
-          <h2>No results yet</h2>
-          <p>Log your first {event.name} mark and it will become your personal record.</p>
+          <h2>Your season starts here</h2>
+          <p>Add your first {event.name} mark to start tracking your progress.</p>
         </div>
       ) : (
         <>
@@ -82,12 +82,12 @@ export default function EventPage({ results, deleteResult, restoreResult }) {
               )}
             </div>
             <div className="card">
-              <h2>Season progress</h2>
+              <h2>Your progress</h2>
               <ProgressChart event={event} results={eventResults} prId={pr.id} />
             </div>
           </div>
           <div className="card">
-            <h2>Results</h2>
+            <h2>Meet results</h2>
             <ResultsList event={event} results={eventResults} prId={pr.id} onDelete={handleDelete} />
           </div>
         </>

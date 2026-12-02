@@ -57,7 +57,7 @@ async function searchPlaces(name, count) {
   const response = await fetchWithTimeout(
     `${GEOCODE_URL}?name=${encodeURIComponent(name)}&count=${count}&language=en`
   )
-  if (!response.ok) throw new Error('Could not look up that city. Try again in a moment.')
+  if (!response.ok) throw new Error('We couldn’t look up that city just now. Try again in a moment.')
   const data = await response.json()
   return data.results || []
 }
@@ -72,13 +72,13 @@ async function findPlace(cityText) {
     const matches = await searchPlaces(town, 20)
     const inState = matches.find((p) => p.country_code === 'US' && p.admin1 === wantedState)
     if (inState) return inState
-    throw new Error(`Could not find ${town} in ${wantedState}. Check the spelling, or try the nearest bigger town.`)
+    throw new Error(`We couldn’t find ${town} in ${wantedState}. Check the spelling or try a nearby larger town.`)
   }
 
   // No US state given (or a country, like "Toronto, Canada"): let the search use the qualifier
   const results = await searchPlaces(cityText.trim(), 1)
   if (results.length === 0) {
-    throw new Error(`Could not find "${cityText}". Check the spelling, or add the state, like "Greenville, SC".`)
+    throw new Error(`We couldn’t find "${cityText}". Check the spelling or add the state, like "Greenville, SC".`)
   }
   return results[0]
 }
@@ -234,7 +234,7 @@ export async function getMeetWeather(cityText, date) {
     weather = null
   }
   if (!weather) weather = await getModelWeather(place, date)
-  if (!weather) throw new Error('Weather for that day is not available yet. Try again in a few days.')
+  if (!weather) throw new Error('We couldn’t find weather for that day yet. Try again in a few days.')
 
   return { place: where, ...weather }
 }

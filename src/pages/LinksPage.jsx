@@ -30,36 +30,36 @@ export default function LinksPage({ links, addLink, removeLink, user }) {
 
     if (siteName === null) {
       setMessage('')
-      setError('Paste the full link to your profile on TFRRS, MileSplit or Athletic.net, starting with https://')
+      setError('That link doesn’t look right yet. Paste the full profile link from TFRRS, MileSplit, or Athletic.net.')
       return
     }
 
     addLink({ site: siteName, url: url.trim() })
     setUrl('')
     setError('')
-    setMessage(siteName + ' link saved!')
+    setMessage(`Your ${siteName} profile is saved.`)
   }
 
   return (
     <div className="narrow">
       <h1>Official results</h1>
-      <p>Save links to your official profiles so you can check your results against them.</p>
+      <p>Keep your official athlete profiles handy and compare them with the results you log here.</p>
       {user ? (
         <p className="hint">These links are saved to {user.name}'s profile.</p>
       ) : (
         <p className="hint">
-          You're a guest. <Link to="/sign-up">Sign up</Link> or <Link to="/sign-in">sign in</Link> to
-          save these links to your own profile.
+          You’re using Splits as a guest. <Link to="/sign-up">Create an account</Link> or <Link to="/sign-in">sign in</Link> to
+          keep these links with your profile on this device.
         </p>
       )}
 
       <div className="card">
-        <h2>Saved links</h2>
-        {links.length === 0 && <p>No links saved yet.</p>}
+        <h2>Your saved profiles</h2>
+        {links.length === 0 && <p>No profiles saved yet. Add one below and it’ll be here next time.</p>}
         <ul className="link-list">
           {links.map((link) => (
             <li key={link.id}>
-              <a href={link.url} target="_blank" rel="noreferrer">View on {link.site}</a>
+              <a href={link.url} target="_blank" rel="noreferrer">Open your {link.site} profile</a>
               <button className="button secondary" onClick={() => removeLink(link.id)}
                 aria-label={`Remove ${link.site} link`}>
                 Remove
@@ -72,16 +72,16 @@ export default function LinksPage({ links, addLink, removeLink, user }) {
 
       <form className="card" onSubmit={handleSubmit} noValidate>
         <h2>Add a link</h2>
-        <label htmlFor="url">Profile link</label>
-        <p className="hint">From TFRRS, MileSplit or Athletic.net</p>
+        <label htmlFor="url">Profile URL</label>
+        <p className="hint">Paste a link from TFRRS, MileSplit, or Athletic.net.</p>
         <input id="url" type="url" placeholder="https://" value={url}
           onChange={(e) => setUrl(e.target.value)}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? 'url-error' : undefined} />
-        {error && <p className="error" id="url-error" role="alert">Error: {error}</p>}
+        {error && <p className="error" id="url-error" role="alert">{error}</p>}
 
         <div className="button-row">
-          <button type="submit" className="button">Add link</button>
+          <button type="submit" className="button">Save profile</button>
         </div>
       </form>
     </div>

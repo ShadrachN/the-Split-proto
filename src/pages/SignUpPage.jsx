@@ -28,23 +28,23 @@ export default function SignUpPage({ onSignIn }) {
 
     // Check each field and collect any problems
     const newErrors = {}
-    if (cleanName === '') newErrors.name = 'Enter your name.'
-    else if (cleanName.length < 2) newErrors.name = 'Your name needs at least 2 letters.'
-    else if (cleanName.length > 40) newErrors.name = 'Keep your name under 40 characters.'
-    else if (!NAME_PATTERN.test(cleanName)) newErrors.name = 'Use letters only, plus spaces, hyphens or apostrophes.'
+    if (cleanName === '') newErrors.name = 'Add your name.'
+    else if (cleanName.length < 2) newErrors.name = 'Your name needs at least two letters.'
+    else if (cleanName.length > 40) newErrors.name = 'Keep your name under 40 characters, please.'
+    else if (!NAME_PATTERN.test(cleanName)) newErrors.name = 'Use letters, spaces, hyphens, or apostrophes for your name.'
 
-    if (email.trim() === '') newErrors.email = 'Enter your email address.'
-    else if (!EMAIL_PATTERN.test(email.trim())) newErrors.email = 'Enter an email address like name@example.com.'
-    else if (emailTaken(email)) newErrors.email = 'An account with this email already exists. Sign in instead.'
+    if (email.trim() === '') newErrors.email = 'Add your email address.'
+    else if (!EMAIL_PATTERN.test(email.trim())) newErrors.email = 'That email doesn’t look quite right. Try name@example.com.'
+    else if (emailTaken(email)) newErrors.email = 'There’s already an account with this email in this browser. Try signing in.'
 
-    if (password === '') newErrors.password = 'Create a password.'
-    else if (password.length < 8) newErrors.password = 'Your password needs at least 8 characters.'
+    if (password === '') newErrors.password = 'Choose a password.'
+    else if (password.length < 8) newErrors.password = 'Use at least 8 characters for your password.'
     else if (!/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) {
-      newErrors.password = 'Your password needs at least one letter and one number.'
+      newErrors.password = 'Add at least one letter and one number to your password.'
     }
 
-    if (confirm === '') newErrors.confirm = 'Type your password again.'
-    else if (confirm !== password) newErrors.confirm = 'The passwords do not match.'
+    if (confirm === '') newErrors.confirm = 'Type your password once more.'
+    else if (confirm !== password) newErrors.confirm = 'Those passwords don’t match yet.'
 
     // If something is wrong, show the errors, jump to the first one and stop here
     const problemFields = Object.keys(newErrors)
@@ -80,49 +80,43 @@ export default function SignUpPage({ onSignIn }) {
   return (
     <div className="narrow">
       <h1>Sign up</h1>
-      <p>
-        Create an account to keep your results separate from anyone else who uses Splits on this
-        device. Signing up is optional. You can keep using Splits as a guest.
-      </p>
+      <p>Create a profile to keep your results separate from other athletes using this device. It’s optional—you can use Splits as a guest, too.</p>
 
       <form className="card" onSubmit={handleSubmit} noValidate>
-        {errors.form && <p className="error" role="alert">Error: {errors.form}</p>}
+        {errors.form && <p className="error" role="alert">{errors.form}</p>}
 
         <label htmlFor="name">Your name</label>
         <p className="hint" id="name-hint">First and last, like Jordan Ellis</p>
         <input id="name" type="text" autoComplete="name" value={name} ref={fieldRefs.name}
           onChange={(e) => setName(e.target.value)} {...describe('name', true)} />
-        {errors.name && <p className="error" id="name-error">Error: {errors.name}</p>}
+        {errors.name && <p className="error" id="name-error">{errors.name}</p>}
 
         <label htmlFor="email">Email</label>
         <input id="email" type="email" autoComplete="email" value={email} ref={fieldRefs.email}
           onChange={(e) => setEmail(e.target.value)} {...describe('email', false)} />
-        {errors.email && <p className="error" id="email-error">Error: {errors.email}</p>}
+        {errors.email && <p className="error" id="email-error">{errors.email}</p>}
 
         <label htmlFor="password">Password</label>
         <p className="hint" id="password-hint">At least 8 characters, with a letter and a number</p>
         <input id="password" type="password" autoComplete="new-password" value={password} ref={fieldRefs.password}
           onChange={(e) => setPassword(e.target.value)} {...describe('password', true)} />
-        {errors.password && <p className="error" id="password-error">Error: {errors.password}</p>}
+        {errors.password && <p className="error" id="password-error">{errors.password}</p>}
 
         <label htmlFor="confirm">Confirm password</label>
         <input id="confirm" type="password" autoComplete="new-password" value={confirm} ref={fieldRefs.confirm}
           onChange={(e) => setConfirm(e.target.value)} {...describe('confirm', false)} />
-        {errors.confirm && <p className="error" id="confirm-error">Error: {errors.confirm}</p>}
+        {errors.confirm && <p className="error" id="confirm-error">{errors.confirm}</p>}
 
         <div className="button-row">
           <button type="submit" className="button" disabled={saving}>
             {saving ? 'Creating account…' : 'Create account'}
           </button>
-          <Link to="/" className="button secondary">Continue as guest</Link>
+          <Link to="/" className="button secondary">Keep going as a guest</Link>
         </div>
       </form>
 
       <p>Already have an account? <Link to="/sign-in">Sign in</Link></p>
-      <p className="hint">
-        Your account is saved in this browser only, so it won't work on another device. Splits
-        doesn't send your email or password anywhere.
-      </p>
+      <p className="hint">Your profile stays in this browser, so it won’t follow you to another device. Splits doesn’t send your email or password to a server.</p>
     </div>
   )
 }

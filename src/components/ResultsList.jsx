@@ -12,7 +12,7 @@ export default function ResultsList({ event, results, prId, onDelete }) {
           <th>Date</th>
           <th>Meet</th>
           <th>Mark</th>
-          <th><span className="visually-hidden">Delete</span></th>
+          <th><span className="visually-hidden">Remove</span></th>
         </tr>
       </thead>
       <tbody>
@@ -29,9 +29,9 @@ export default function ResultsList({ event, results, prId, onDelete }) {
                 type="button"
                 className="button secondary small"
                 onClick={() => onDelete(result)}
-                aria-label={`Delete ${formatMark(event, result.value)} from ${result.meet}, ${formatDate(result.date)}`}
+                aria-label={`Remove ${formatMark(event, result.value)} from ${result.meet}, ${formatDate(result.date)}`}
               >
-                Delete
+                Remove
               </button>
             </td>
           </tr>

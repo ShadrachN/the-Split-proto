@@ -7,12 +7,12 @@ export default function HomePage({ results, user }) {
   usePageTitle('Events')
   return (
     <div>
-      <h1>{user ? `${user.name.split(' ')[0]}'s outdoor season 2026` : 'Outdoor season 2026'}</h1>
-      <p>Pick an event to see your personal record and log a new result.</p>
+      <h1>{user ? `${user.name.split(' ')[0]}'s 2026 season` : 'Your 2026 season'}</h1>
+      <p>Choose an event to see your best mark, follow your progress, or add a result.</p>
       {!user && (
         <p className="hint">
-          You're using Splits as a guest. <Link to="/sign-up">Sign up</Link> or{' '}
-          <Link to="/sign-in">sign in</Link> to keep your results separate from anyone else on this device.
+          You're using Splits as a guest, so your results stay in this browser. <Link to="/sign-up">Create an account</Link> or{' '}
+          <Link to="/sign-in">sign in</Link> to keep a separate profile on this device.
         </p>
       )}
 
@@ -26,7 +26,7 @@ export default function HomePage({ results, user }) {
               <h2>
                 <Link to={`/events/${event.id}`}>{event.name}</Link>
               </h2>
-              <p>{pr ? 'PR ' + formatMark(event, pr.value) : 'No results yet'}</p>
+              <p>{pr ? 'Your best: ' + formatMark(event, pr.value) : 'No marks yet'}</p>
             </div>
           )
         })}

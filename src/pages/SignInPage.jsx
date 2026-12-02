@@ -19,8 +19,8 @@ export default function SignInPage({ user, onSignIn }) {
     e.preventDefault()
 
     const newErrors = {}
-    if (email.trim() === '') newErrors.email = 'Enter your email address.'
-    if (password === '') newErrors.password = 'Enter your password.'
+    if (email.trim() === '') newErrors.email = 'Add the email you signed up with.'
+    if (password === '') newErrors.password = 'Enter your password to continue.'
 
     const problemFields = Object.keys(newErrors)
     if (problemFields.length > 0) {
@@ -35,7 +35,7 @@ export default function SignInPage({ user, onSignIn }) {
       const signedIn = await checkSignIn(email, password)
       if (!signedIn) {
         // Don't say which one was wrong, so nobody can test which emails have accounts
-        setErrors({ form: 'That email and password do not match an account on this device.' })
+        setErrors({ form: 'Those details don’t match an account saved in this browser. Try again or create an account.' })
         setChecking(false)
         fieldRefs.password.current.focus()
         return
@@ -57,32 +57,32 @@ export default function SignInPage({ user, onSignIn }) {
   return (
     <div className="narrow">
       <h1>Sign in</h1>
-      <p>Signing in is optional. It brings up the results saved to your account on this device.</p>
+      <p>Sign in to pick up where you left off on this device. You can also keep using Splits as a guest.</p>
 
       {user && (
         <p className="card">
-          You're signed in as <strong>{user.name}</strong>. Signing in to another account switches athletes.
+          You’re signed in as <strong>{user.name}</strong>. Signing in with a different account will switch profiles.
         </p>
       )}
 
       <form className="card" onSubmit={handleSubmit} noValidate>
-        {errors.form && <p className="error" role="alert">Error: {errors.form}</p>}
+        {errors.form && <p className="error" role="alert">{errors.form}</p>}
 
         <label htmlFor="email">Email</label>
         <input id="email" type="email" autoComplete="email" value={email} ref={fieldRefs.email}
           onChange={(e) => setEmail(e.target.value)} {...describe('email')} />
-        {errors.email && <p className="error" id="email-error">Error: {errors.email}</p>}
+        {errors.email && <p className="error" id="email-error">{errors.email}</p>}
 
         <label htmlFor="password">Password</label>
         <input id="password" type="password" autoComplete="current-password" value={password} ref={fieldRefs.password}
           onChange={(e) => setPassword(e.target.value)} {...describe('password')} />
-        {errors.password && <p className="error" id="password-error">Error: {errors.password}</p>}
+        {errors.password && <p className="error" id="password-error">{errors.password}</p>}
 
         <div className="button-row">
           <button type="submit" className="button" disabled={checking}>
             {checking ? 'Signing in…' : 'Sign in'}
           </button>
-          <Link to="/" className="button secondary">Continue as guest</Link>
+          <Link to="/" className="button secondary">Keep going as a guest</Link>
         </div>
       </form>
 

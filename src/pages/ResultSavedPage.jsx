@@ -20,7 +20,7 @@ export default function ResultSavedPage({ results }) {
     return (
       <div className="card">
         <h1>Result not found</h1>
-        <p>This result may have been saved in another browser or cleared.</p>
+        <p>It may have been saved in a different browser or removed from this one.</p>
         <Link to={`/events/${event.id}`} className="button">Back to {event.name}</Link>
       </div>
     )
@@ -34,15 +34,15 @@ export default function ResultSavedPage({ results }) {
 
   let message
   if (oldPR === null) {
-    message = `This is your first ${event.name} result of the season.`
+    message = `Your first ${event.name} mark is on the board. Nice start!`
   } else if (isNewPR) {
     const gap = Math.abs(result.value - oldPR.value).toFixed(2)
-    message = `That beats your old PR of ${formatMark(event, oldPR.value)} by ${gap} ${unit}.`
+    message = `You just beat your old best of ${formatMark(event, oldPR.value)} by ${gap} ${unit}. Great work!`
   } else if (result.value === oldPR.value) {
-    message = `That ties your PR of ${formatMark(event, oldPR.value)}.`
+    message = `You matched your best of ${formatMark(event, oldPR.value)}.`
   } else {
     const gap = Math.abs(result.value - oldPR.value).toFixed(2)
-    message = `Your PR is still ${formatMark(event, oldPR.value)}, ${gap} ${unit} better.`
+    message = `Your best is still ${formatMark(event, oldPR.value)}—${gap} ${unit} ahead. Keep at it!`
   }
 
   // Where does this result rank this season? (1 = best)
@@ -50,14 +50,14 @@ export default function ResultSavedPage({ results }) {
 
   return (
     <div className="narrow">
-      <h1>{isNewPR ? 'New personal record!' : 'Result saved'}</h1>
+      <h1>{isNewPR ? 'New personal best!' : 'Result saved'}</h1>
 
       {isNewPR ? (
         <BibCard event={event} result={result} label="New personal record" />
       ) : (
         <div className="card">
           <h2>{formatMark(event, result.value)} at {result.meet}</h2>
-          <p>Ranked {rank} of {eventResults.length} this season.</p>
+          <p>This is mark {rank} of {eventResults.length} in your season so far.</p>
         </div>
       )}
 
@@ -68,8 +68,8 @@ export default function ResultSavedPage({ results }) {
       )}
 
       <div className="button-row">
-        <Link to={`/events/${event.id}`} className="button">See {event.name} results</Link>
-        <Link to={`/events/${event.id}/log`} className="button secondary">Log another</Link>
+        <Link to={`/events/${event.id}`} className="button">See your {event.name} results</Link>
+        <Link to={`/events/${event.id}/log`} className="button secondary">Add another</Link>
       </div>
     </div>
   )

@@ -25,7 +25,7 @@ function toHex(buffer) {
 
 async function hashPassword(password, salt) {
   if (!window.crypto || !window.crypto.subtle) {
-    throw new Error('This browser cannot create accounts here. Try the https:// address.')
+    throw new Error('This browser can’t create profiles on this page. Try the secure https:// address.')
   }
   const data = new TextEncoder().encode(salt + password)
   return toHex(await window.crypto.subtle.digest('SHA-256', data))
@@ -41,14 +41,14 @@ export function emailTaken(email) {
 
 // Saves a new account and returns the signed-in user { name, email }.
 export async function createAccount(name, email, password) {
-  if (emailTaken(email)) throw new Error('An account with this email already exists. Sign in instead.')
+  if (emailTaken(email)) throw new Error('There’s already an account with this email in this browser. Try signing in.')
   const salt = toHex(window.crypto.getRandomValues(new Uint8Array(16)))
   const hash = await hashPassword(password, salt)
   const account = { name: name, email: normalizeEmail(email), salt: salt, hash: hash }
   try {
     saveAccounts([...loadAccounts(), account])
   } catch {
-    throw new Error('Your browser would not let Splits save the account. Check that cookies and site data are allowed.')
+    throw new Error('Splits couldn’t save your profile in this browser. Check that site data is allowed, then try again.')
   }
   return { name: account.name, email: account.email }
 }
